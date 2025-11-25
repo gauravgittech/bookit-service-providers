@@ -1,0 +1,42 @@
+<div class="contact-us-container">
+    <form [formGroup]="form" (submit)="send()">
+        <div [class]="form.get('name')?.invalid && !form.get('name')?.pristine ? 'hasError': ''" class="field-group">
+            <label for="name">Name</label>
+            <input id="name" formControlName="name" placeholder="Enter Name"/>
+            @if(form.get('name')?.invalid && !form.get('name')?.pristine){
+                @if(form.get('name')?.hasError('required')){
+                    <div class="error">Name is required</div> 
+                }
+            }
+        </div>
+        <div [class]="form.get('email')?.invalid && !form.get('email')?.pristine ? 'hasError': ''" class="field-group">
+            <label for="email">Email</label>
+            <input id="email" formControlName="email" placeholder="Enter Email"/>
+            @if(form.get('email')?.invalid && !form.get('email')?.pristine){
+                @if(form.get('email')?.hasError('email')){
+                    <div class="error">Email is invalid</div> 
+                }
+                @if(form.get('email')?.hasError('required')){
+                    <div class="error">Email is required</div> 
+                }
+            }
+        </div>
+        <!-- <gv-input [formGroup]="form" name="email" ></gv-input> -->
+        <div [class]="form.get('message')?.invalid && !form.get('message')?.pristine ? 'hasError': ''" class="field-group">
+            <label for="message">Message</label>
+            <textarea id="message" formControlName="message" placeholder="Type in your message"></textarea>
+            @if(form.get('message')?.invalid && !form.get('message')?.pristine){
+                @if(form.get('message')?.hasError('required')){
+                    <div class="error">Message is required</div> 
+                }
+                @if(form.get('message')?.hasError('minlength')){
+                    <div class="error">Message has to be minimum 2 characters</div> 
+                }
+            }
+        </div>
+        <div class="action-bar">
+            <button type="submit">Submit</button>
+            <button type="reset">Reset</button>
+        </div>
+    </form>
+</div>

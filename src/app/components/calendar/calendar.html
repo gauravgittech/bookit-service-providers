@@ -1,0 +1,8 @@
+<h1>Todo</h1>
+<ol class="list">
+  @for(items of todoItems(); track items.id){
+  <li>
+    <span>{{ items.title }}</span>
+  </li>
+  }
+</ol>

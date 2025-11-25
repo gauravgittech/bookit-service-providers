@@ -1,0 +1,25 @@
+@use "../../../assets/styles/variables.scss" as vars;
+.header-conatiner{
+    background-color: vars.$primary-color;
+    color: white;
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    h3{
+        align-content: center;
+        margin: 0px;
+        cursor: pointer;
+    }
+    ul{
+        list-style: none;
+        display: flex;
+        li {
+            padding: 0px 10px;
+            border-right: 2px solid white;
+            cursor: pointer;
+            &:last-child{
+                border: 0px;
+            }
+        }
+    }
+}

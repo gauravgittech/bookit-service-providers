@@ -1,0 +1,31 @@
+@use "../../../assets/styles/variables.scss" as vars;
+
+.field-group {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    flex-direction: column;
+    gap: 5px;
+    label {
+        font-size: 14px;
+    }
+        input,textarea {
+        padding: 10px;
+        outline: none;
+        border: 2px solid vars.$primary-color;
+        border-radius: 5px;
+        background-color: white;
+    }
+    .error{
+        color: vars.$error-color;
+        font-size: 12px;
+    }
+}
+.hasError{
+    label {
+        color: vars.$error-color;
+    }
+    input, textarea {
+        border-color: vars.$error-color
+    }
+}

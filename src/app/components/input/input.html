@@ -1,0 +1,12 @@
+<div [class]="formGroup()?.get(name())?.invalid && !formGroup()?.get(name())?.pristine ? 'hasError': ''" class="field-group">
+    <label [for]="name()">{{name().charAt(0).toUpperCase()+name().slice(1,name().length)}}</label>
+    <input [id]="name()" [formControlName]="name()" [placeholder]="`Type in your ${name()}`"/>
+    @if(formGroup()?.get(name())?.invalid && !formGroup()?.get(name())?.pristine){
+        @if(formGroup()?.get(name())?.hasError('required')){
+            <div class="error">Message is required</div> 
+        }
+        @if(formGroup()?.get(name())?.hasError('minlength')){
+            <div class="error">Message has to be minimum 2 characters</div> 
+        }
+    }
+</div>

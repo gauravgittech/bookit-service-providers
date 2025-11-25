@@ -1,0 +1,56 @@
+@use "../../../assets/styles/variables.scss" as vars;
+
+.contact-us-container{
+    margin: 20px;
+    display: flex;
+    justify-content: center;
+    form {
+        width: 30%;
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+        gap: 20px;
+        .field-group {
+            display: flex;
+            width: 100%;
+            justify-content: center;
+            flex-direction: column;
+            gap: 5px;
+            label {
+                font-size: 14px;
+            }
+                input,textarea {
+                padding: 10px;
+                outline: none;
+                border: 2px solid vars.$primary-color;
+                border-radius: 5px;
+                background-color: white;
+            }
+            .error{
+                color: vars.$error-color;
+                font-size: 12px;
+            }
+        }
+        .hasError{
+            label {
+                color: vars.$error-color;
+            }
+            input, textarea {
+                border-color: vars.$error-color
+            }
+        }
+        .action-bar {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            button {
+                background-color: vars.$primary-color;
+                color: white;
+                padding: 10px 20px;
+                border: 2px solid white;
+                border-radius: 20px;
+                cursor: pointer;
+            }
+        }
+    }
+}

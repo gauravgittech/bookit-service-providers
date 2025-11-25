@@ -1,0 +1,25 @@
+@use "../../../assets/styles/variables.scss" as vars;
+.homepage-container{
+    display: flex;
+    padding: 2vh 4vw;
+    column-gap: 2vw;
+    height: calc(100vh - 90px - 4vh);
+    .left-panel{
+        width: 60vw;
+        .widget{
+            height: calc(100% - 3vh);
+        }
+    }
+    .right-panel{
+        width: 30vw;
+        display: flex;
+        flex-direction: column;
+        row-gap: 2vh;
+    }
+    .widget{
+        border: 2px solid vars.$primary-color;
+        border-radius: 10px;
+        padding: 10px;
+        height: 50%;
+    }
+}

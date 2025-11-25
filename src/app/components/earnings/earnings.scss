@@ -1,0 +1,17 @@
+@use "../../../assets/styles/variables.scss" as vars;
+
+.earnings-container{
+    text-align: center;
+    p{
+        font-size: 90px;
+        margin: 10px;
+    }
+    button{
+        color: vars.$primary-color;
+        background-color: transparent;
+        border: 2px solid vars.$primary-color;
+        padding: 10px 20px;
+        border-radius: 20px;
+        cursor: pointer;
+    }
+}

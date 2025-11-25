@@ -1,0 +1,5 @@
+<div class="earnings-container">
+    <h1>Earnings</h1>
+    <p>{{hide() ? '$$' : amount() | currency}}</p>
+    <button (click)="hideAmount()" class="hide-btn">{{hide() ? "Show" : "Hide"}}</button>
+</div>
