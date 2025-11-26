@@ -1,0 +1,8 @@
+<h1> Past bookings </h1>
+@for (booking of bookingsList; track booking.id) {
+    <div appHighlight  class="booking-list">
+        <span>{{booking.id}}</span>
+        <span>{{booking.name | firstCapital}}</span>
+        <span>{{ booking.time | date:'medium' }}</span>
+    </div>
+}

@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, Input } from '@angular/core';
 import { Booking } from '../../models/bookings.type';
 import { Bookings } from '../../services/bookings';
 import { DatePipe } from '@angular/common';
@@ -12,9 +12,11 @@ import { Highlight } from '../../directives/highlight';
   styleUrl: './booking-list.scss',
 })
 export class BookingList implements OnInit{
+  @Input() status?: string
   bookingsList: Array<Booking> = []
   bookingService = inject(Bookings)
   ngOnInit(): void {
-    this.bookingsList = this.bookingService.getBookings()
+    const all = this.bookingService.getBookings()
+    this.bookingsList = this.status ? all.filter(b => b.status === this.status) : all
   }
 }
